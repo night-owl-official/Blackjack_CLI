@@ -1,7 +1,11 @@
 from art import logo
+from blackjack import init_hand, deal_card, count_hand, get_match_result
 
 if __name__ == '__main__':
     game_running = True
+
+    player_hand = []
+    dealer_hand = []
 
     while game_running:
         print(logo)
