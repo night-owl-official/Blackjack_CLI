@@ -76,6 +76,9 @@ def true_count_hand(count_total_no_ace, ace_total):
     :return: The final cards value including aces
     """
 
+    if ace_total <= 0:
+        return count_total_no_ace
+
     true_count_total = count_total_no_ace
 
     for _ in range(ace_total - 1):
@@ -116,9 +119,10 @@ def get_match_result(player_final_count, dealer_final_count):
     :return: 1 when the player wins, 0 for a draw and 2 when the dealer wins
     """
 
-    if player_final_count > dealer_final_count:
+    if dealer_final_count > blackjack or (dealer_final_count < player_final_count <= blackjack):
         return 1
-    elif player_final_count == dealer_final_count:
+
+    if player_final_count == dealer_final_count:
         return 0
-    else:
-        return 2
+
+    return 2
